@@ -1,0 +1,8 @@
+# PLACEHOLDER DATA — approximate values, NOT the real Damodaran dataset.
+# TODO: replace with the real export from
+#   https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html
+country,equity_risk_premium,country_risk_premium
+United States,0.046,0.0
+United Kingdom,0.05,0.004
+Germany,0.048,0.002
+India,0.072,0.026

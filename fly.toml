@@ -1,0 +1,21 @@
+# Fly.io config (alternative to Koyeb). Always-on: machines are NOT auto-stopped,
+# so there is no sleep / cold start. Rename `app` to something unique, then:
+#   fly launch --no-deploy   (or `fly apps create <name>`)
+#   fly deploy
+app = "equity-valuation"
+primary_region = "iad"   # pick the region nearest you
+
+[build]
+  dockerfile = "Dockerfile"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = false   # keep it running -> no downtime
+  auto_start_machines = true
+  min_machines_running = 1
+
+[env]
+  PORT = "8000"
+  # Set your real SEC contact (required by EDGAR):
+  # EVR_EDGAR_USER_AGENT = "equity-valuation (you@example.com)"

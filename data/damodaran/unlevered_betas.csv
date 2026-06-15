@@ -1,0 +1,11 @@
+# PLACEHOLDER DATA — approximate values, NOT the real Damodaran dataset.
+# TODO: replace with the real export from
+#   https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html
+industry,unlevered_beta
+Computers/Peripherals,1.05
+Software (System & Application),1.1
+Semiconductor,1.4
+Retail (General),0.95
+Banks (Regional),0.55
+R.E.I.T.,0.65
+Total Market,0.9

@@ -1,0 +1,8 @@
+# PLACEHOLDER DATA — approximate values, NOT the real Damodaran dataset.
+# TODO: replace with the real export from
+#   https://pages.stern.nyu.edu/~adamodar/New_Home_Page/data.html
+country,marginal_tax_rate
+United States,0.25
+United Kingdom,0.25
+Germany,0.3
+India,0.2517

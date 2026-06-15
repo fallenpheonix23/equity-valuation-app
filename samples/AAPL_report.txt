@@ -1,0 +1,85 @@
+
+Building valuation for AAPL … (fetching EDGAR + market data)
+
+
+==============================================================================
+Apple Inc.  (AAPL)
+==============================================================================
+As of 2026-06-11 09:57 UTC   currency: USD
+Sector: standard  (SIC 3571 — Electronic Computers)
+DCF status: DCF_APPLICABLE
+
+MARKET SNAPSHOT
+------------------------------------------------------------------------------
+  Price: $291.58    Market cap: $4.28T    Shares: $14.7B
+  52-week range: $195.07 – $317.40
+  Beta (regression): 1.09  (R²=0.49, n=59)
+
+COST-OF-CAPITAL ASSUMPTIONS
+------------------------------------------------------------------------------
+  Risk-free: 4.54% (yfinance ^TNX)    ERP: 4.60% (Damodaran (United States))
+  Tax — marginal: 25.00%   effective: 15.61%
+  Industry: Computers/Peripherals   unlevered beta: 1.05  [PLACEHOLDER data]
+  Beta used: 1.07 (bottom_up_relevered)   D/E(mkt): 0.02
+  Cost of equity: 9.45%   (regression alt: 9.56%)
+  Cost of debt: 5.72% pre-tax / 4.29% after-tax  [default_spread_proxy]
+  WACC: 9.34% computed → 9.34% used
+
+DISCOUNTED CASH FLOW (FCFF)
+------------------------------------------------------------------------------
+  Year   Projected FCFF      PV of FCFF
+    1           $96.7B           $88.4B
+    2           $99.7B           $83.4B
+    3          $102.5B           $78.4B
+    4          $105.3B           $73.7B
+    5          $107.9B           $69.1B
+  PV explicit: $393.0B   PV terminal: $1.03T  (TV 72% of EV)
+  Enterprise value: $1.43T   net debt: $36.0B
+  Equity value: $1.39T   →  VALUE/SHARE: $94.75
+
+COMPARABLE COMPANIES  (peers: MSFT, GOOGL, HPQ, DELL)
+------------------------------------------------------------------------------
+  Target multiples — P/E 38.23  EV/EBITDA 29.83  EV/Sales 10.38  P/B 58.08
+  Multiple     n   median      implied/sh
+  pe          4     30.93           $235.91
+  ev_ebitda   4     21.25           $206.96
+  ev_sales    4      6.29           $175.80
+  pb          2      9.53            $47.84
+  Comps range: $47.84 / base $191.38 / $235.91
+
+SENSITIVITY — value/share by WACC (rows) × terminal g (cols)
+------------------------------------------------------------------------------
+   WACC \ g     1.50%   2.00%   2.50%   3.00%   3.50%
+     7.34%     115.4   124.2   134.9   148.1   164.7
+     8.34%      98.1   104.2   111.4   120.0   130.3
+     9.34%      85.2    89.6    94.8   100.7   107.6
+    10.34%      75.2    78.6    82.3    86.7    91.6
+    11.34%      67.2    69.9    72.7    76.0    79.6
+
+FOOTBALL FIELD — low / base / high
+------------------------------------------------------------------------------
+  DCF (FCFF)           $67.25 /     $94.75 /    $164.71
+  P/E                  $68.09 /    $235.91 /    $307.94
+  EV/EBITDA            $66.36 /    $206.96 /    $277.62
+  EV/Sales             $12.18 /    $175.80 /    $297.73
+  P/B                  $43.14 /     $47.84 /     $52.54
+  52-week range       $195.07 /    $291.58 /    $317.40
+  overall: $12.18 – $317.40   current price: $291.58
+
+CONFIDENCE: 92/100   (threshold 60, directional_only=False)
+------------------------------------------------------------------------------
+  fundamentals         w=35  raw=0.95 → 33.4  — 95% of canonical fields populated.
+  history_depth        w=10  raw=1.00 → 10.0  — 5 fiscal year(s) available.
+  market_data          w=15  raw=1.00 → 15.0
+  beta_reliability     w=10  raw=1.00 → 10.0
+  assumptions_quality  w=10  raw=0.40 →  4.0  — Cost-of-capital inputs use PLACEHOLDER Damodaran data.
+  comps_availability   w=10  raw=1.00 → 10.0  — 4 usable peer(s).
+  dcf_health           w=10  raw=1.00 → 10.0
+
+==============================================================================
+PRICE TARGET
+==============================================================================
+  TARGET: $143.07  (-50.9% vs price)   →  OVERVALUED
+  Range: $47.84 – $235.91   vs market $291.58
+  Method: blended (DCF + comps median)
+

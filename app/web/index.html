@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Equity Valuation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b1020; --bg2: #0e1530; --panel: #ffffff; --panel-2: #f7f9fe;
+    --ink: #131722; --muted: #707a8c; --faint: #9aa3b2;
+    --line: #e8ecf5; --line2: #eef1f8;
+    --brand: #4f7cff; --brand-d: #3a5fd9; --indigo: #5b6cff;
+    --good: #12b886; --good-d: #0c9a72; --bad: #f0436e; --warn: #f59e0b;
+    --shadow: 0 10px 30px rgba(20,30,60,.08); --shadow-sm: 0 2px 8px rgba(20,30,60,.06);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font-family: 'Inter', -apple-system, Segoe UI, Roboto, sans-serif; color: var(--ink);
+         background: radial-gradient(1200px 600px at 80% -10%, #eef2ff 0%, #f4f6fb 40%, #f4f6fb 100%);
+         min-height: 100vh; -webkit-font-smoothing: antialiased; }
+  .mono { font-family: 'Roboto Mono', ui-monospace, monospace; }
+
+  /* ---- top bar ---- */
+  .topbar { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+            background: rgba(11,16,32,.92); color: #fff; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .topbar .inner { max-width: 1180px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .2px; }
+  .brand .logo { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, var(--brand), var(--indigo));
+                 display: grid; place-items: center; font-size: 16px; box-shadow: 0 4px 14px rgba(79,124,255,.5); }
+  .brand small { display: block; font-weight: 500; font-size: 11px; opacity: .6; letter-spacing: .3px; }
+  .topbar .search { margin-left: auto; display: flex; gap: 8px; }
+  .topbar input { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #fff;
+                  border-radius: 10px; padding: 9px 13px; font-size: 14px; width: 150px; text-transform: uppercase;
+                  font-family: 'Roboto Mono', monospace; outline: none; transition: .2s; }
+  .topbar input:focus { background: rgba(255,255,255,.14); border-color: var(--brand); width: 170px; }
+  .topbar input::placeholder { color: rgba(255,255,255,.45); }
+  .btn { border: none; cursor: pointer; border-radius: 10px; font-weight: 600; font-size: 14px;
+         padding: 9px 16px; background: linear-gradient(135deg, var(--brand), var(--indigo)); color: #fff;
+         box-shadow: 0 4px 14px rgba(79,124,255,.4); transition: transform .12s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(79,124,255,.5); }
+  .btn:disabled { opacity: .5; cursor: default; transform: none; }
+
+  main { max-width: 1180px; margin: 0 auto; padding: 26px 24px 60px; }
+
+  /* ---- hero / empty state ---- */
+  .hero-empty { text-align: center; padding: 70px 20px; }
+  .hero-empty h1 { font-size: 40px; font-weight: 800; margin: 0 0 10px; letter-spacing: -.5px;
+                   background: linear-gradient(120deg, #1b2440, #4f7cff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-empty p { color: var(--muted); font-size: 16px; margin: 0 auto 26px; max-width: 540px; line-height: 1.6; }
+  .hero-search { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .hero-search input { font-size: 17px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line);
+                       width: 260px; text-transform: uppercase; font-family: 'Roboto Mono', monospace;
+                       box-shadow: var(--shadow-sm); outline: none; transition: .2s; }
+  .hero-search input:focus { border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,124,255,.15); }
+  .hero-search .btn { font-size: 16px; padding: 14px 24px; border-radius: 14px; }
+  .chips { margin-top: 20px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .chip { background: #fff; border: 1px solid var(--line); color: var(--muted); border-radius: 999px;
+          padding: 7px 15px; font-size: 13px; cursor: pointer; font-weight: 600; transition: .15s; box-shadow: var(--shadow-sm); }
+  .chip:hover { color: var(--brand); border-color: var(--brand); transform: translateY(-1px); }
+  .chip span { color: var(--faint); font-weight: 500; }
+
+  /* ---- messages ---- */
+  .msg { padding: 16px 20px; border-radius: 14px; margin: 20px 0; display: flex; align-items: center; gap: 12px; font-size: 15px; }
+  .msg.error { background: #fff0f3; color: #c01a45; border: 1px solid #ffd6e0; }
+  .msg.info { background: #fff; color: var(--ink); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .spinner { width: 22px; height: 22px; border: 3px solid #d9e0f0; border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hidden { display: none !important; }
+
+  /* ---- report header ---- */
+  .rep-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+  .rep-title { font-size: 28px; font-weight: 800; letter-spacing: -.4px; margin: 0; }
+  .rep-title .tk { color: var(--brand); }
+  .rep-sub { color: var(--muted); font-size: 13px; margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .tag { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .3px; }
+  .tag.sector { background: #eef2ff; color: var(--brand-d); }
+  .tag.ok { background: #e7f8f1; color: var(--good-d); }
+  .tag.na { background: #fdeef2; color: var(--bad); }
+  .downloads { display: flex; gap: 10px; }
+  .dl { text-decoration: none; font-size: 13px; font-weight: 600; padding: 10px 16px; border-radius: 12px;
+        border: 1px solid var(--line); color: var(--ink); background: #fff; box-shadow: var(--shadow-sm); transition: .15s; display: flex; gap: 7px; align-items: center; }
+  .dl:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
+
+  /* ---- hero recommendation ---- */
+  .hero { border-radius: 20px; padding: 26px 28px; color: #fff; margin-bottom: 22px; position: relative; overflow: hidden;
+          box-shadow: var(--shadow); animation: rise .5s ease both; }
+  .hero::after { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px;
+                 background: radial-gradient(circle, rgba(255,255,255,.18), transparent 70%); }
+  .hero .lab { font-size: 12px; text-transform: uppercase; letter-spacing: 1.2px; opacity: .85; font-weight: 600; }
+  .hero .big { font-size: 46px; font-weight: 800; letter-spacing: -1px; margin: 4px 0 2px; }
+  .hero .row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .verdict { font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.2); }
+  .hero .method { opacity: .8; font-size: 13px; margin-top: 10px; }
+  /* range strip inside hero */
+  .strip { margin-top: 20px; }
+  .strip .track { position: relative; height: 8px; background: rgba(255,255,255,.25); border-radius: 999px; }
+  .strip .fill { position: absolute; height: 8px; border-radius: 999px; background: rgba(255,255,255,.55); }
+  .strip .dot { position: absolute; top: 50%; transform: translate(-50%,-50%); width: 16px; height: 16px; border-radius: 50%;
+                background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.25); border: 3px solid currentColor; }
+  .strip .price { position: absolute; top: -6px; width: 2px; height: 20px; background: #fff; }
+  .strip .ends { display: flex; justify-content: space-between; font-size: 12px; opacity: .85; margin-top: 10px; }
+  .strip .legend { display: flex; gap: 16px; font-size: 12px; opacity: .9; margin-top: 6px; }
+  .strip .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+
+  /* ---- KPI cards ---- */
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 14px; margin-bottom: 6px; }
+  .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm);
+         animation: rise .5s ease both; transition: transform .15s, box-shadow .2s; }
+  .kpi:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+  .kpi .top { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .4px; }
+  .kpi .ico { width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center; background: #eef2ff; color: var(--brand-d); font-size: 13px; }
+  .kpi .val { font-size: 23px; font-weight: 800; margin-top: 10px; letter-spacing: -.5px; }
+  .kpi .val.sm { font-size: 16px; font-weight: 700; }
+
+  /* ---- panels ---- */
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; margin-top: 18px;
+           box-shadow: var(--shadow-sm); animation: rise .5s ease both; }
+  .panel h2 { margin: 0 0 16px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700;
+              display: flex; align-items: center; gap: 9px; }
+  .panel h2 .bar { width: 4px; height: 16px; border-radius: 4px; background: linear-gradient(var(--brand), var(--indigo)); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line2); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { color: var(--faint); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .5px; }
+  tbody tr:last-child td { border-bottom: none; }
+  tr.target td { font-weight: 700; background: var(--panel-2); }
+  td.pos { color: var(--good-d); } td.neg { color: var(--bad); }
+
+  /* key-value */
+  .kv { display: grid; gap: 2px; }
+  .kv .r { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px dashed var(--line2); font-size: 14px; }
+  .kv .r:last-child { border-bottom: none; }
+  .kv .lab { color: var(--muted); }
+  .kv .v { font-weight: 600; }
+  .pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-left: 8px; letter-spacing: .3px; }
+  .pill.warn { background: #fff4e0; color: #b6770b; } .pill.good { background: #e7f8f1; color: var(--good-d); } .pill.bad { background: #fdeef2; color: var(--bad); }
+
+  /* DCF split bar */
+  .splitbar { display: flex; height: 30px; border-radius: 10px; overflow: hidden; margin: 6px 0 4px; box-shadow: var(--shadow-sm); }
+  .splitbar .seg { display: grid; place-items: center; color: #fff; font-size: 12px; font-weight: 700; }
+  .splitbar .exp { background: linear-gradient(135deg, var(--brand), var(--indigo)); }
+  .splitbar .term { background: linear-gradient(135deg, #8b94ff, #b3b9ff); color: #2a2f55; }
+  .split-legend { display: flex; gap: 18px; font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .split-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 6px; }
+
+  /* heatmap */
+  table.heat { border-collapse: separate; border-spacing: 5px; }
+  table.heat th { color: var(--muted); font-size: 11px; font-weight: 700; padding: 4px; text-align: center; }
+  table.heat td.axis, table.heat th.axis { background: var(--panel-2); font-weight: 700; color: var(--ink); text-align: center; border-radius: 8px; font-size: 12px; }
+  table.heat td.cell { text-align: center; border-radius: 9px; font-weight: 700; font-size: 13px; color: #143; padding: 11px 8px; border: 1px solid transparent; }
+  table.heat td.cell.base { border: 2px solid var(--ink); box-shadow: 0 0 0 2px rgba(0,0,0,.05); }
+  table.heat td.invalid { text-align: center; color: #c2c8d4; background: repeating-linear-gradient(45deg,#f4f6fb,#f4f6fb 4px,#eef1f8 4px,#eef1f8 8px); border-radius: 9px; }
+
+  /* football field */
+  .ff-row { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 14px; margin: 11px 0; }
+  .ff-label { font-size: 13px; font-weight: 600; }
+  .ff-track { position: relative; height: 26px; }
+  .ff-track .base-line { position: absolute; inset: 11px 0; height: 4px; background: var(--line); border-radius: 999px; }
+  .ff-bar { position: absolute; top: 5px; height: 16px; border-radius: 999px; background: linear-gradient(90deg, #9db5ff, var(--brand));
+            box-shadow: 0 2px 6px rgba(79,124,255,.3); }
+  .ff-tick { position: absolute; top: 1px; width: 3px; height: 24px; background: #1b2440; border-radius: 2px; }
+  .ff-price-line { position: absolute; top: -8px; bottom: -8px; width: 0; border-left: 2px dashed var(--bad); z-index: 5; }
+  .ff-price-flag { position: absolute; top: -22px; transform: translateX(-50%); font-size: 11px; font-weight: 700; color: var(--bad); white-space: nowrap; }
+  .ff-axis { display: grid; grid-template-columns: 130px 1fr; margin-top: 8px; }
+  .ff-axis .ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--faint); }
+
+  /* confidence gauge */
+  .conf-wrap { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: center; }
+  @media (max-width: 640px){ .conf-wrap { grid-template-columns: 1fr; } }
+  .gauge { position: relative; width: 140px; height: 140px; margin: 0 auto; }
+  .gauge .score { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+  .gauge .score b { font-size: 34px; font-weight: 800; line-height: 1; }
+  .gauge .score small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .conf-row { display: grid; grid-template-columns: 150px 1fr 46px; align-items: center; gap: 12px; margin: 8px 0; font-size: 13px; }
+  .conf-row .nm { color: var(--ink); font-weight: 500; }
+  .meter { height: 9px; background: var(--line2); border-radius: 999px; overflow: hidden; }
+  .meter > i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--brand), var(--indigo)); }
+  .conf-row .pts { text-align: right; font-weight: 700; color: var(--muted); }
+
+  .note { font-size: 12px; color: var(--faint); margin-top: 12px; line-height: 1.5; }
+  .warnlist { list-style: none; padding: 0; margin: 0; }
+  .warnlist li { font-size: 13px; color: var(--muted); padding: 7px 0 7px 22px; position: relative; border-bottom: 1px dashed var(--line2); }
+  .warnlist li::before { content: '!'; position: absolute; left: 0; top: 7px; width: 15px; height: 15px; border-radius: 50%;
+                         background: #fff4e0; color: var(--warn); font-size: 10px; font-weight: 800; display: grid; place-items: center; }
+  .alt-card { background: var(--panel-2); border: 1px dashed var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 10px; }
+  .alt-card b { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="inner">
+    <div class="brand">
+      <div class="logo">📈</div>
+      <div>Valuation Studio<small>FCFF DCF · comps · sensitivity</small></div>
+    </div>
+    <div class="search">
+      <input id="ticker2" placeholder="TICKER" autocomplete="off" />
+      <button class="btn" id="go2">Value</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div id="empty" class="hero-empty">
+    <h1>Value any US-listed company</h1>
+    <p>Enter a ticker to generate a full investment report — a projection-driven FCFF DCF, comparable-company analysis, a WACC × growth sensitivity grid, a football-field of ranges, and a confidence-gated price target. US tickers plus India (NSE <b>.NS</b> / BSE <b>.BO</b>).</p>
+    <div class="hero-search">
+      <input id="ticker" placeholder="e.g.  AAPL" autocomplete="off" />
+      <button class="btn" id="go">Generate report →</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="status" class="msg info hidden"></div>
+  <div id="report" class="hidden"></div>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const CURSYM = { USD:"$", INR:"₹", GBP:"£", EUR:"€" };
+let SYM = "$";
+const curSym = (code) => CURSYM[(code||"USD").toUpperCase()] || ((code||"") + " ");
+const fmtMoney = (v) => v == null ? "n/a" :
+  (Math.abs(v) >= 1e12 ? SYM + (v/1e12).toFixed(2) + "T" :
+   Math.abs(v) >= 1e9  ? SYM + (v/1e9).toFixed(1)  + "B" :
+   Math.abs(v) >= 1e6  ? SYM + (v/1e6).toFixed(1)  + "M" : SYM + v.toFixed(0));
+const ps  = (v) => v == null ? "n/a" : SYM + v.toFixed(2);
+const pct = (v) => v == null ? "n/a" : (v*100).toFixed(2) + "%";
+const num = (v, d=2) => v == null ? "n/a" : v.toFixed(d);
+const esc = (s) => (s == null ? "" : String(s)).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const clamp = (x) => Math.max(0, Math.min(100, x));
+
+const EXAMPLES = [["AAPL","Apple"],["MSFT","Microsoft"],["NVDA","Nvidia"],["JPM","Bank → no DCF"],["O","REIT"],["RELIANCE.NS","NSE"],["INFY.NS","NSE"]];
+
+function kvRow(lab, val) { return `<div class="r"><span class="lab">${esc(lab)}</span><span class="v">${val}</span></div>`; }
+
+/* ---------- hero recommendation ---------- */
+function heroHtml(r) {
+  const pt = r.price_target, conf = r.confidence;
+  if (!pt) return '';
+  if (pt.suppressed) {
+    return `<div class="hero" style="background:linear-gradient(135deg,#f59e0b,#f0843e)">
+      <div class="lab">Price target</div>
+      <div class="big">Directional only</div>
+      <div class="row"><span class="verdict">${esc((pt.direction||'indeterminate').replace('_',' ')).toUpperCase()}</span></div>
+      <div class="method">Confidence ${conf?conf.score:'?'}/100 is below the threshold, so the precise target is suppressed to avoid false precision.</div>
+    </div>`;
+  }
+  const grad = { undervalued:'linear-gradient(135deg,#12b886,#0c9a72)', overvalued:'linear-gradient(135deg,#f0436e,#c81e54)',
+                 fairly_valued:'linear-gradient(135deg,#4f7cff,#5b6cff)' }[pt.direction] || 'linear-gradient(135deg,#4f7cff,#5b6cff)';
+  const up = pt.upside_pct != null ? `${pt.upside_pct>=0?'+':''}${(pt.upside_pct*100).toFixed(1)}%` : '';
+  // range strip: low..high with target dot + price line
+  let strip = '';
+  if (pt.low != null && pt.high != null && pt.high > pt.low) {
+    const span = pt.high - pt.low, posT = ((pt.value_per_share-pt.low)/span)*100;
+    const posP = pt.market_price!=null ? Math.max(0,Math.min(100,((pt.market_price-pt.low)/span)*100)) : null;
+    strip = `<div class="strip">
+      <div class="track">
+        <div class="fill" style="left:0;width:${clamp(posT)}%"></div>
+        <div class="dot" style="left:${clamp(posT)}%;color:rgba(0,0,0,.15)"></div>
+        ${posP!=null?`<div class="price" style="left:${posP}%"></div>`:''}
+      </div>
+      <div class="ends"><span>low ${ps(pt.low)}</span><span>high ${ps(pt.high)}</span></div>
+      <div class="legend"><span><i style="background:#fff"></i>target ${ps(pt.value_per_share)}</span>
+        ${pt.market_price!=null?`<span><i style="background:#fff;opacity:.7"></i>price ${ps(pt.market_price)}</span>`:''}</div>
+    </div>`;
+  }
+  return `<div class="hero" style="background:${grad}">
+    <div class="lab">Estimated fair value / share</div>
+    <div class="big">${ps(pt.value_per_share)}</div>
+    <div class="row">
+      <span class="verdict">${esc((pt.direction||'').replace('_',' ')).toUpperCase()}</span>
+      ${up?`<span class="verdict">${up} vs price</span>`:''}
+    </div>
+    <div class="method">Method: ${esc(pt.method)}</div>
+    ${strip}
+  </div>`;
+}
+
+/* ---------- KPI cards ---------- */
+function kpi(ico, label, val, sm=false) {
+  return `<div class="kpi"><div class="top"><span class="ico">${ico}</span>${esc(label)}</div>
+          <div class="val ${sm?'sm':''}">${val}</div></div>`;
+}
+function kpisHtml(r) {
+  const m = r.market || {}, sc = r.sector_classification || {};
+  return `<div class="kpis">
+    ${kpi('💲','Price', ps(m.price))}
+    ${kpi('🏦','Market cap', fmtMoney(m.market_cap))}
+    ${kpi('🧮','DCF / share', r.dcf ? ps(r.dcf.value_per_share) : '—')}
+    ${kpi('⚖️','Comps base', r.comps ? ps(r.comps.comps_value_base) : '—')}
+    ${kpi('📐','WACC', r.assumptions ? pct(r.assumptions.wacc_used) : '—')}
+    ${kpi('📊','Beta', num(m.beta ? m.beta.beta : null))}
+  </div>`;
+}
+
+/* ---------- assumptions ---------- */
+function assumptionsHtml(r) {
+  const a = r.assumptions;
+  if (!a) return `<section class="panel"><h2><span class="bar"></span>Assumptions</h2><p class="note">Not computed (insufficient data).</p></section>`;
+  const ph = a.used_placeholder_data ? `<span class="pill warn">placeholder data</span>` : '';
+  return `<section class="panel"><h2><span class="bar"></span>Cost of capital ${ph}</h2><div class="two-col">
+    <div class="kv">
+      ${kvRow('Risk-free rate', pct(a.risk_free_rate) + ` <span class="note" style="margin:0">(${esc(a.risk_free_source)})</span>`)}
+      ${kvRow('Equity risk premium', pct(a.equity_risk_premium))}
+      ${kvRow('Marginal / effective tax', pct(a.marginal_tax_rate) + ' / ' + pct(a.effective_tax_rate))}
+      ${kvRow('Industry (Damodaran)', esc(a.industry))}
+      ${kvRow('Unlevered beta', num(a.unlevered_beta))}
+    </div>
+    <div class="kv">
+      ${kvRow('Beta used', num(a.cost_of_equity.beta_used) + ` <span class="note" style="margin:0">(${esc(a.cost_of_equity.beta_source)})</span>`)}
+      ${kvRow('Cost of equity', pct(a.cost_of_equity.cost_of_equity))}
+      ${kvRow('Cost of debt (after-tax)', pct(a.cost_of_debt.after_tax_cost_of_debt))}
+      ${kvRow('Cost-of-debt method', `<span class="mono" style="font-size:12px">${esc(a.cost_of_debt.method)}</span>`)}
+      ${kvRow('WACC (used)', '<b>'+pct(a.wacc_used)+'</b>')}
+    </div>
+  </div></section>`;
+}
+
+/* ---------- DCF ---------- */
+function dcfHtml(r) {
+  if (!r.dcf) {
+    const alts = (r.alt_valuations||[]).map(a =>
+      `<div class="alt-card"><b>${esc(a.method)}</b> — <span class="pill bad">${esc(a.status)}</span><div class="note" style="margin-top:6px">${esc(a.reason)}</div></div>`).join('');
+    return `<section class="panel"><h2><span class="bar"></span>Discounted cash flow</h2>
+      <p class="note" style="font-size:14px;color:var(--ink)">DCF not applicable for this company (<b>${esc(r.dcf_status)}</b>). Relying on comps; alternative models:</p>${alts}</section>`;
+  }
+  const d = r.dcf;
+  const rows = d.projected_fcff.map((f,i) =>
+    `<tr><td>Year ${i+1}</td><td class="mono">${fmtMoney(f)}</td><td class="mono">${d.discount_factors[i].toFixed(4)}</td><td class="mono">${fmtMoney(d.pv_fcff[i])}</td></tr>`).join('');
+  const expPct = d.enterprise_value ? (d.pv_explicit_fcff/d.enterprise_value*100) : 0;
+  const termPct = 100 - expPct;
+  return `<section class="panel"><h2><span class="bar"></span>Discounted cash flow (FCFF)</h2>
+    <div class="two-col">
+      <div>
+        <table><thead><tr><th>Year</th><th>FCFF</th><th>DF</th><th>PV</th></tr></thead><tbody>${rows}</tbody></table>
+      </div>
+      <div class="kv">
+        ${kvRow('Enterprise value', '<b>'+fmtMoney(d.enterprise_value)+'</b>')}
+        ${kvRow('– Net debt', fmtMoney(d.net_debt))}
+        ${kvRow('= Equity value', '<b>'+fmtMoney(d.equity_value)+'</b>')}
+        ${kvRow('WACC / terminal g', pct(d.wacc)+' / '+pct(d.terminal_growth))}
+        ${kvRow('Value per share', `<b style="color:var(--brand-d);font-size:16px">${ps(d.value_per_share)}</b>`)}
+      </div>
+    </div>
+    <div style="margin-top:18px">
+      <div class="note" style="margin-bottom:6px">Enterprise value composition</div>
+      <div class="splitbar">
+        <div class="seg exp" style="width:${expPct}%">${expPct>12?'Explicit '+expPct.toFixed(0)+'%':''}</div>
+        <div class="seg term" style="width:${termPct}%">${termPct>12?'Terminal '+termPct.toFixed(0)+'%':''}</div>
+      </div>
+      <div class="split-legend"><span><i class="exp" style="background:var(--brand)"></i>PV of explicit FCFF ${fmtMoney(d.pv_explicit_fcff)}</span>
+        <span><i style="background:#b3b9ff"></i>PV of terminal value ${fmtMoney(d.pv_terminal_value)}</span></div>
+      ${termPct>80?`<div class="note">⚠ Terminal value is ${termPct.toFixed(0)}% of EV — highly sensitive to long-run assumptions.</div>`:''}
+    </div>
+  </section>`;
+}
+
+/* ---------- comps ---------- */
+function compsHtml(r) {
+  const c = r.comps;
+  if (!c || !c.peers || c.peers.length === 0) return `<section class="panel"><h2><span class="bar"></span>Comparable companies</h2><p class="note">No peers available.</p></section>`;
+  const all = c.target_metrics ? [c.target_metrics, ...c.peers] : c.peers;
+  const body = all.map(p => {
+    const isT = c.target_metrics && p.ticker === c.target_metrics.ticker;
+    return `<tr class="${isT?'target':''}"><td>${esc(p.ticker)}${isT?' ◆':''}</td>
+      <td class="mono">${fmtMoney(p.market_cap)}</td><td class="mono">${num(p.pe)}</td>
+      <td class="mono">${num(p.ev_ebitda)}</td><td class="mono">${num(p.ev_sales)}</td><td class="mono">${num(p.pb)}</td></tr>`;
+  }).join('');
+  const implied = {}; (c.implied_values||[]).forEach(iv => implied[iv.multiple]=iv);
+  const statRows = Object.entries(c.multiple_stats).map(([m,st]) => {
+    const iv = implied[m];
+    return `<tr><td>${esc(m)}</td><td class="mono">${st.n}</td><td class="mono">${num(st.median)}</td>
+      <td class="mono">${iv&&iv.implied_value_per_share?ps(iv.implied_value_per_share):'n/a'}</td></tr>`;
+  }).join('');
+  return `<section class="panel"><h2><span class="bar"></span>Comparable companies <span class="note" style="margin:0;text-transform:none;letter-spacing:0">peers: ${c.peers.map(p=>esc(p.ticker)).join(', ')}</span></h2>
+    <div class="two-col">
+      <table><thead><tr><th>Ticker</th><th>Mkt cap</th><th>P/E</th><th>EV/EBITDA</th><th>EV/Sales</th><th>P/B</th></tr></thead><tbody>${body}</tbody></table>
+      <table><thead><tr><th>Multiple</th><th>n</th><th>Median</th><th>Implied / sh</th></tr></thead><tbody>${statRows}</tbody></table>
+    </div>
+    <div class="note">Comps range: <b>${ps(c.comps_value_low)}</b> · base <b>${ps(c.comps_value_base)}</b> · <b>${ps(c.comps_value_high)}</b>. ◆ = target.</div>
+  </section>`;
+}
+
+/* ---------- sensitivity ---------- */
+function heatColor(v, lo, hi) {
+  if (v == null || hi <= lo) return '#fff';
+  const t = Math.max(0, Math.min(1, (v-lo)/(hi-lo)));
+  return `hsl(${Math.round(8 + t*128)}, 75%, ${88 - t*8}%)`;
+}
+function sensitivityHtml(s) {
+  if (!s) return '';
+  const vals = s.matrix.flat().filter(v => v != null);
+  if (!vals.length) return '';
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const bi = s.wacc_axis.reduce((bi,w,i)=>Math.abs(w-s.base_wacc)<Math.abs(s.wacc_axis[bi]-s.base_wacc)?i:bi,0);
+  const bj = s.growth_axis.reduce((bj,g,j)=>Math.abs(g-s.base_terminal_growth)<Math.abs(s.growth_axis[bj]-s.base_terminal_growth)?j:bj,0);
+  const head = `<tr><th class="axis">WACC ╲ g</th>` + s.growth_axis.map(g=>`<th>${pct(g)}</th>`).join('') + `</tr>`;
+  const rows = s.matrix.map((row,i)=>{
+    const cells = row.map((c,j)=> c==null
+      ? `<td class="invalid">—</td>`
+      : `<td class="cell ${i===bi&&j===bj?'base':''}" style="background:${heatColor(c,lo,hi)}">${c.toFixed(0)}</td>`).join('');
+    return `<tr><td class="axis">${pct(s.wacc_axis[i])}</td>${cells}</tr>`;
+  }).join('');
+  return `<section class="panel"><h2><span class="bar"></span>Sensitivity — value/share</h2>
+    <div style="overflow-x:auto"><table class="heat"><thead>${head}</thead><tbody>${rows}</tbody></table></div>
+    <div class="note">Rows = WACC, columns = terminal growth. <b style="color:var(--ink)">Boxed</b> = base case. Hatched cells where g ≥ WACC are undefined.</div></section>`;
+}
+
+/* ---------- football field ---------- */
+function footballHtml(ff) {
+  if (!ff || !ff.bars || !ff.bars.length) return '';
+  const lo = ff.overall_low, hi = ff.overall_high, span = (hi>lo)?(hi-lo):1;
+  const P = (v)=>((v-lo)/span)*100;
+  const rows = ff.bars.map(b=>{
+    const left=P(b.low), width=Math.max(0.8,P(b.high)-P(b.low));
+    return `<div class="ff-row"><div class="ff-label">${esc(b.label)}</div>
+      <div class="ff-track" title="low ${ps(b.low)} · base ${ps(b.base)} · high ${ps(b.high)}">
+        <div class="base-line"></div>
+        <div class="ff-bar" style="left:${left}%;width:${width}%"></div>
+        <div class="ff-tick" style="left:${P(b.base)}%"></div>
+        ${ff.current_price!=null&&ff.current_price>=lo&&ff.current_price<=hi?`<div class="ff-price-line" style="left:${P(ff.current_price)}%"></div>`:''}
+      </div></div>`;
+  }).join('');
+  const priceFlag = ff.current_price!=null&&ff.current_price>=lo&&ff.current_price<=hi
+    ? `<div style="position:relative;height:0"><div class="ff-axis"><div></div><div style="position:relative"><span class="ff-price-flag" style="left:${P(ff.current_price)}%;top:0">price ${ps(ff.current_price)}</span></div></div></div>` : '';
+  return `<section class="panel"><h2><span class="bar"></span>Football field — valuation ranges</h2>
+    ${rows}
+    <div class="ff-axis"><div></div><div class="ends"><span>${ps(lo)}</span><span>${ps(hi)}</span></div></div>
+    ${priceFlag}
+    <div class="note">Bars span low→high; the dark tick is the base estimate; the red dashed line is today's price.</div></section>`;
+}
+
+/* ---------- confidence gauge ---------- */
+function confidenceHtml(r) {
+  const c = r.confidence;
+  if (!c) return '';
+  const col = c.score>=80?'#12b886':c.score>=60?'#4f7cff':'#f59e0b';
+  const R=58, C=2*Math.PI*R, off=C*(1-clamp(c.score)/100);
+  const gauge = `<div class="gauge"><svg width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="${R}" fill="none" stroke="#eef1f8" stroke-width="14"/>
+      <circle cx="70" cy="70" r="${R}" fill="none" stroke="${col}" stroke-width="14" stroke-linecap="round"
+        stroke-dasharray="${C}" stroke-dashoffset="${off}" transform="rotate(-90 70 70)"
+        style="transition:stroke-dashoffset 1s ease"/></svg>
+      <div class="score"><div><b style="color:${col}">${c.score}</b><small>/ 100</small></div></div></div>`;
+  const flag = c.directional_only ? `<span class="pill bad">directional only</span>` : `<span class="pill good">target shown</span>`;
+  const rows = c.components.map(cp=>{
+    const frac = cp.weight? cp.weighted_points/cp.weight : 0;
+    return `<div class="conf-row"><div class="nm">${esc(cp.name.replace(/_/g,' '))}</div>
+      <div class="meter"><i style="width:${(frac*100).toFixed(0)}%"></i></div>
+      <div class="pts">${cp.weighted_points.toFixed(1)}/${cp.weight}</div></div>`;
+  }).join('');
+  return `<section class="panel"><h2><span class="bar"></span>Confidence ${flag}</h2>
+    <div class="conf-wrap"><div>${gauge}</div><div>${rows}</div></div>
+    <div class="note">Below ${c.threshold}/100 the precise price target is suppressed in favor of a directional call.</div></section>`;
+}
+
+/* ---------- render ---------- */
+function render(r) {
+  SYM = curSym(r.currency);
+  const sc = r.sector_classification || {};
+  const t = encodeURIComponent(r.ticker);
+  const sectorTag = sc.sector_group ? `<span class="tag sector">${esc(sc.sector_group)}</span>` : '';
+  const dcfTag = r.dcf_status==='DCF_APPLICABLE' ? `<span class="tag ok">DCF applicable</span>`
+    : (r.dcf ? `<span class="tag sector">${esc(r.dcf_status)}</span>` : `<span class="tag na">${esc(r.dcf_status)}</span>`);
+  const warns = (r.warnings && r.warnings.length)
+    ? `<section class="panel"><h2><span class="bar"></span>Notes & warnings</h2><ul class="warnlist">${r.warnings.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></section>` : '';
+
+  $("report").innerHTML = `
+    <div class="rep-head">
+      <div>
+        <h1 class="rep-title">${esc(r.company_name || r.ticker)} <span class="tk">${esc(r.ticker)}</span></h1>
+        <div class="rep-sub">${sectorTag}${dcfTag}
+          <span>SIC ${esc(sc.sic)} · ${esc(sc.sic_description||'')}</span>
+          <span>· ${esc((r.as_of||'').slice(0,10))} · ${esc(r.currency)}</span></div>
+      </div>
+      <div class="downloads">
+        <a class="dl" href="/export/excel/${t}">⬇ Excel</a>
+        <a class="dl" href="/export/pdf/${t}">⬇ PDF memo</a>
+      </div>
+    </div>
+    ${heroHtml(r)}
+    ${kpisHtml(r)}
+    ${assumptionsHtml(r)}
+    ${dcfHtml(r)}
+    ${compsHtml(r)}
+    ${sensitivityHtml(r.sensitivity)}
+    ${footballHtml(r.football_field)}
+    ${confidenceHtml(r)}
+    ${warns}
+  `;
+  // stagger panel animations
+  [...$("report").querySelectorAll('.panel, .kpi')].forEach((el,i)=> el.style.animationDelay = (i*40)+'ms');
+  $("report").classList.remove("hidden");
+  $("empty").classList.add("hidden");
+}
+
+async function run(tk) {
+  const ticker = (tk || $("ticker").value || $("ticker2").value).trim().toUpperCase();
+  if (!ticker) return;
+  $("ticker").value = ticker; $("ticker2").value = ticker;
+  [$("go"),$("go2")].forEach(b=>b.disabled=true);
+  $("report").classList.add("hidden");
+  $("empty").classList.add("hidden");
+  const st = $("status");
+  st.className = "msg info";
+  st.innerHTML = `<div class="spinner"></div><div>Building valuation for <b>${esc(ticker)}</b> — fetching EDGAR filings, market data &amp; peers. This can take a few seconds…</div>`;
+  try {
+    const resp = await fetch(`/valuation/${encodeURIComponent(ticker)}`);
+    if (!resp.ok) {
+      const body = await resp.json().catch(()=>({}));
+      st.className = "msg error";
+      st.innerHTML = `⚠ &nbsp;${resp.status===404 ? `Ticker <b>${esc(ticker)}</b> not found on SEC EDGAR.` : `Error ${resp.status}: ${esc(body.detail||'failed')}`}`;
+      $("empty").classList.remove("hidden");
+      return;
+    }
+    const data = await resp.json();
+    st.classList.add("hidden");
+    render(data);
+    window.scrollTo({top:0, behavior:'smooth'});
+  } catch (e) {
+    st.className = "msg error"; st.textContent = "Request failed: " + e.message;
+  } finally {
+    [$("go"),$("go2")].forEach(b=>b.disabled=false);
+  }
+}
+
+// wire up
+$("chips").innerHTML = EXAMPLES.map(([t,d])=>`<span class="chip" data-t="${t}">${t} <span>· ${d}</span></span>`).join('');
+$("chips").addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) run(c.dataset.t); });
+$("go").addEventListener("click", () => run());
+$("go2").addEventListener("click", () => run());
+$("ticker").addEventListener("keydown", e => { if (e.key==="Enter") run(); });
+$("ticker2").addEventListener("keydown", e => { if (e.key==="Enter") run(); });
+$("ticker").focus();
+</script>
+</body>
+</html>

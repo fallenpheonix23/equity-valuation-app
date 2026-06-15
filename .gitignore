@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual env
+.venv/
+venv/
+
+# Local config / secrets
+.env
+
+# On-disk caches (EDGAR responses, etc.)
+.cache/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Generated exports
+*.xlsx
+*.pdf
+# ...but keep the committed sample outputs
+!samples/*.xlsx
+!samples/*.pdf

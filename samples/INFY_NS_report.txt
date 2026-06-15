@@ -1,0 +1,90 @@
+
+Building valuation for INFY.NS … (fetching EDGAR + market data)
+
+
+==============================================================================
+Infosys Limited  (INFY.NS)
+==============================================================================
+As of 2026-06-11 09:57 UTC   currency: INR
+Sector: standard  (SIC None — n/a)
+DCF status: DCF_APPLICABLE
+
+MARKET SNAPSHOT
+------------------------------------------------------------------------------
+  Price: ₹1,117.00    Market cap: ₹4.52T    Shares: ₹4.0B
+  52-week range: ₹1,089.00 – ₹1,728.00
+  Beta (regression): 0.72  (R²=0.16, n=59)
+
+COST-OF-CAPITAL ASSUMPTIONS
+------------------------------------------------------------------------------
+  Risk-free: 6.90% (India 10Y G-Sec (default proxy))    ERP: 7.20% (Damodaran (India))
+  Tax — marginal: 25.17%   effective: 26.41%
+  Industry: Total Market   unlevered beta: 0.90  [PLACEHOLDER data]
+  Beta used: 0.91 (bottom_up_relevered)   D/E(mkt): 0.02
+  Cost of equity: 13.48%   (regression alt: 12.05%)
+  Cost of debt: 4.86% pre-tax / 3.64% after-tax  [effective(interest_expense/total_debt)]
+  WACC: 13.28% computed → 13.28% used
+
+DISCOUNTED CASH FLOW (FCFF)
+------------------------------------------------------------------------------
+  Year   Projected FCFF      PV of FCFF
+    1          ₹336.8B          ₹297.3B
+    2          ₹347.6B          ₹270.9B
+    3          ₹357.9B          ₹246.2B
+    4          ₹367.7B          ₹223.3B
+    5          ₹376.9B          ₹202.0B
+  PV explicit: ₹1.24T   PV terminal: ₹1.92T  (TV 61% of EV)
+  Enterprise value: ₹3.16T   net debt: ₹-266.7B
+  Equity value: ₹3.43T   →  VALUE/SHARE: ₹846.46
+
+COMPARABLE COMPANIES  (peers: TCS.NS, WIPRO.NS, HCLTECH.NS, TECHM.NS)
+------------------------------------------------------------------------------
+  Target multiples — P/E 14.26  EV/EBITDA 9.58  EV/Sales 2.20  P/B 4.83
+  Multiple     n   median      implied/sh
+  pe          4     14.91         ₹1,168.40
+  ev_ebitda   3     10.24         ₹1,189.04
+  ev_sales    3      2.17         ₹1,100.91
+  pb          4      3.25           ₹751.50
+  Comps range: ₹751.50 / base ₹1,134.65 / ₹1,189.04
+
+SENSITIVITY — value/share by WACC (rows) × terminal g (cols)
+------------------------------------------------------------------------------
+   WACC \ g     1.50%   2.00%   2.50%   3.00%   3.50%
+    11.28%     953.9   987.3  1024.6  1066.3  1113.4
+    12.28%     870.9   897.3   926.4   958.7   994.6
+    13.28%     802.0   823.2   846.5   872.0   900.1
+    14.28%     743.8   761.2   780.1   800.6   823.1
+    15.28%     694.2   708.6   724.1   740.9   759.1
+
+FOOTBALL FIELD — low / base / high
+------------------------------------------------------------------------------
+  DCF (FCFF)          ₹694.18 /    ₹846.46 /  ₹1,113.39
+  P/E                  ₹14.81 /  ₹1,168.40 /  ₹2,118.12
+  EV/EBITDA         ₹1,001.71 /  ₹1,189.04 /  ₹1,563.23
+  EV/Sales            ₹848.72 /  ₹1,100.91 /  ₹1,393.08
+  P/B                   ₹9.69 /    ₹751.50 /  ₹1,669.24
+  52-week range     ₹1,089.00 /  ₹1,117.00 /  ₹1,728.00
+  overall: ₹9.69 – ₹2,118.12   current price: ₹1,117.00
+
+CONFIDENCE: 94/100   (threshold 60, directional_only=False)
+------------------------------------------------------------------------------
+  fundamentals         w=35  raw=1.00 → 35.0  — 100% of canonical fields populated.
+  history_depth        w=10  raw=1.00 → 10.0  — 4 fiscal year(s) available.
+  market_data          w=15  raw=1.00 → 15.0
+  beta_reliability     w=10  raw=1.00 → 10.0
+  assumptions_quality  w=10  raw=0.40 →  4.0  — Cost-of-capital inputs use PLACEHOLDER Damodaran data.
+  comps_availability   w=10  raw=1.00 → 10.0  — 4 usable peer(s).
+  dcf_health           w=10  raw=1.00 → 10.0
+
+==============================================================================
+PRICE TARGET
+==============================================================================
+  TARGET: ₹990.56  (-11.3% vs price)   →  OVERVALUED
+  Range: ₹751.50 – ₹1,189.04   vs market ₹1,117.00
+  Method: blended (DCF + comps median)
+
+WARNINGS
+------------------------------------------------------------------------------
+  • Indian listing: fundamentals via yfinance; cost-of-capital uses India ERP/tax.
+  • Risk-free rate uses a default proxy (India 10Y G-Sec (default proxy)); override with --rf / the API for precision.
+

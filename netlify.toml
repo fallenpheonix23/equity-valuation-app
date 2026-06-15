@@ -1,0 +1,36 @@
+# Netlify config — hosts the FRONTEND (the static dashboard) and proxies API
+# calls to the FastAPI backend, which must run on a Python host elsewhere
+# (Render / Railway / Fly.io / your machine). Netlify has no Python runtime, so
+# it cannot run the backend itself.
+#
+# 1. Deploy the backend somewhere (see DEPLOY.md) and copy its base URL.
+# 2. Replace BACKEND_URL below with that URL (host only, no trailing slash),
+#    e.g. equity-valuation-api.onrender.com
+# 3. Deploy this repo to Netlify (publish dir is app/web).
+
+[build]
+  publish = "app/web"
+  # Static site — no build step.
+  command = ""
+
+# --- Proxy API + downloads to the Python backend (no CORS needed) -----------
+# The dashboard calls same-origin paths (/valuation, /export, /health); these
+# rewrites (status 200) transparently forward them to the backend.
+
+[[redirects]]
+  from = "/valuation/*"
+  to = "https://BACKEND_URL/valuation/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/export/*"
+  to = "https://BACKEND_URL/export/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/health"
+  to = "https://BACKEND_URL/health"
+  status = 200
+  force = true

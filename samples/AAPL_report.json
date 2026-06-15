@@ -1,0 +1,552 @@
+{
+    "ticker": "AAPL",
+    "company_name": "Apple Inc.",
+    "currency": "USD",
+    "as_of": "2026-06-11T09:57:33.290582Z",
+    "report_version": "0.1.0",
+    "profile": {
+        "ticker": "AAPL",
+        "cik": "0000320193",
+        "name": "Apple Inc.",
+        "sic": 3571,
+        "sic_description": "Electronic Computers",
+        "sector": null,
+        "industry": null,
+        "exchange": "Nasdaq",
+        "fiscal_year_end": "0926",
+        "source": "EDGAR"
+    },
+    "sector_classification": {
+        "sic": 3571,
+        "sic_description": "Electronic Computers",
+        "sector_group": "standard",
+        "dcf_applicable": true,
+        "dcf_status": "DCF_APPLICABLE",
+        "reason": "Standard FCFF DCF applies.",
+        "recommended_alt_method": null,
+        "flags": []
+    },
+    "market": {
+        "ticker": "AAPL",
+        "source": "YFINANCE",
+        "currency": "USD",
+        "price": 291.5799865722656,
+        "shares_outstanding": 14687356000.0,
+        "market_cap": 4282539065262.085,
+        "fifty_two_week_high": 317.3999938964844,
+        "fifty_two_week_low": 195.07000732421875,
+        "beta": {
+            "beta": 1.0900347113270417,
+            "method": "OLS slope, 5y monthly total returns vs ^GSPC",
+            "market_index": "^GSPC",
+            "observations": 59,
+            "r_squared": 0.49421797521199695,
+            "note": null
+        },
+        "as_of": "2026-06-11T09:57:34.264586Z"
+    },
+    "assumptions": {
+        "risk_free_rate": 0.04541999816894531,
+        "risk_free_source": "yfinance ^TNX",
+        "equity_risk_premium": 0.046,
+        "erp_source": "Damodaran (United States)",
+        "country": "United States",
+        "marginal_tax_rate": 0.25,
+        "effective_tax_rate": 0.15610002335586043,
+        "tax_source": "Damodaran (United States)",
+        "industry": "Computers/Peripherals",
+        "unlevered_beta": 1.05,
+        "unlevered_beta_is_placeholder": true,
+        "debt_to_equity": 0.02117388741075048,
+        "cost_of_equity": {
+            "cost_of_equity": 0.09448702224039976,
+            "beta_used": 1.0666744363359661,
+            "beta_source": "bottom_up_relevered",
+            "risk_free_rate": 0.04541999816894531,
+            "equity_risk_premium": 0.046,
+            "marginal_tax_rate": 0.25,
+            "debt_to_equity": 0.02117388741075048,
+            "unlevered_beta": 1.05,
+            "levered_beta_bottom_up": 1.0666744363359661,
+            "regression_beta": 1.0900347113270417,
+            "cost_of_equity_bottom_up": 0.09448702224039976,
+            "cost_of_equity_regression": 0.09556159488998922,
+            "notes": []
+        },
+        "cost_of_debt": {
+            "pre_tax_cost_of_debt": 0.05721999816894531,
+            "after_tax_cost_of_debt": 0.042914998626708986,
+            "tax_rate": 0.25,
+            "method": "default_spread_proxy",
+            "note": "No interest expense reported; used default investment-grade spread."
+        },
+        "wacc": {
+            "wacc": 0.09341768406498907,
+            "cost_of_equity": 0.09448702224039976,
+            "after_tax_cost_of_debt": 0.042914998626708986,
+            "weight_equity": 0.9792651499692788,
+            "weight_debt": 0.020734850030721196,
+            "equity_value": 4282539065262.085,
+            "debt_value": 90678000000.0,
+            "debt_value_is_book_proxy": true,
+            "notes": [
+                "Debt valued at book as a proxy for market value."
+            ]
+        },
+        "wacc_used": 0.09341768406498907,
+        "used_placeholder_data": true,
+        "notes": [
+            "Cost-of-capital inputs use PLACEHOLDER Damodaran data."
+        ]
+    },
+    "dcf_status": "DCF_APPLICABLE",
+    "dcf": {
+        "enterprise_value": 1427674424349.8545,
+        "equity_value": 1391693424349.8545,
+        "value_per_share": 94.75452384689623,
+        "pv_explicit_fcff": 392976398973.6178,
+        "pv_terminal_value": 1034698025376.2367,
+        "terminal_value": 1617126850034.374,
+        "terminal_value_pct_of_ev": 0.724743686465789,
+        "wacc": 0.09341768406498907,
+        "terminal_growth": 0.025,
+        "years": 5,
+        "net_debt": 35981000000.0,
+        "shares_outstanding": 14687356000.0,
+        "projected_fcff": [
+            96687904472.5645,
+            99667819617.069,
+            102546222075.30446,
+            105308815151.61241,
+            107941535530.40271
+        ],
+        "discount_factors": [
+            0.914563587706309,
+            0.8364265559582355,
+            0.7649652718699957,
+            0.6996093835121554,
+            0.6398372677778759
+        ],
+        "pv_fcff": [
+            88427236802.23346,
+            83364811102.17168,
+            78444298649.07623,
+            73675035246.61508,
+            69065017173.52138
+        ],
+        "notes": []
+    },
+    "projection": {
+        "base_fcff": 93620891892.50276,
+        "years": 5,
+        "growth_rates": [
+            0.03275991627577457,
+            0.030819937206830926,
+            0.028879958137887286,
+            0.026939979068943645,
+            0.025
+        ],
+        "projected_fcff": [
+            96687904472.5645,
+            99667819617.069,
+            102546222075.30446,
+            105308815151.61241,
+            107941535530.40271
+        ],
+        "terminal_growth": 0.025,
+        "method": "fading_growth",
+        "notes": [
+            "FCFF grown from base at 3.3% fading linearly to 2.5% over 5y (v1 placeholder for a driver-based model)."
+        ]
+    },
+    "fcff_components": {
+        "fcff": 93620891892.50276,
+        "ebit": 133050000000.0,
+        "tax_rate": 0.15610002335586043,
+        "dep_amort": 11698000000.0,
+        "capex": 12715000000.0,
+        "delta_nwc": 17643000000.0,
+        "missing": [],
+        "notes": []
+    },
+    "alt_valuations": [],
+    "comps": {
+        "target": "AAPL",
+        "peer_selection_method": "hardcoded_registry",
+        "peers": [
+            {
+                "ticker": "MSFT",
+                "price": 397.3599853515625,
+                "market_cap": 2951762705166.4785,
+                "enterprise_value": 2900348705166.4785,
+                "net_debt": -51414000000.0,
+                "net_income": 101832000000.0,
+                "ebitda": 150528000000.0,
+                "revenue": 281724000000.0,
+                "book_equity": 343479000000.0,
+                "pe": 28.986592673879315,
+                "ev_ebitda": 19.267835254347887,
+                "ev_sales": 10.295000444287595,
+                "pb": 8.593721028553357,
+                "notes": []
+            },
+            {
+                "ticker": "GOOGL",
+                "price": 356.3800048828125,
+                "market_cap": 4346031074318.3223,
+                "enterprise_value": 4267731074318.3223,
+                "net_debt": -78300000000.0,
+                "net_income": 132170000000.0,
+                "ebitda": 150175000000.0,
+                "revenue": 402836000000.0,
+                "book_equity": 415265000000.0,
+                "pe": 32.882129638483185,
+                "ev_ebitda": 28.41838571212467,
+                "ev_sales": 10.594214703547653,
+                "pb": 10.465681129684231,
+                "notes": []
+            },
+            {
+                "ticker": "HPQ",
+                "price": 24.690000534057617,
+                "market_cap": 22579565704.50781,
+                "enterprise_value": 28555565704.50781,
+                "net_debt": 5976000000.0,
+                "net_income": 2529000000.0,
+                "ebitda": 4090000000.0,
+                "revenue": 55295000000.0,
+                "book_equity": -346000000.0,
+                "pe": 8.928258483395734,
+                "ev_ebitda": 6.9818009057476305,
+                "ev_sales": 0.5164222028123304,
+                "pb": null,
+                "notes": [
+                    "P/B excluded: non-positive book equity."
+                ]
+            },
+            {
+                "ticker": "DELL",
+                "price": 369.8299865722656,
+                "market_cap": 239689769608.90805,
+                "enterprise_value": 259664769608.90805,
+                "net_debt": 19975000000.0,
+                "net_income": 5936000000.0,
+                "ebitda": 11178000000.0,
+                "revenue": 113538000000.0,
+                "book_equity": -2470000000.0,
+                "pe": 40.379004314169144,
+                "ev_ebitda": 23.22998475656719,
+                "ev_sales": 2.287029625402139,
+                "pb": null,
+                "notes": [
+                    "P/B excluded: non-positive book equity."
+                ]
+            }
+        ],
+        "target_metrics": {
+            "ticker": "AAPL",
+            "price": 291.5799865722656,
+            "market_cap": 4282539065262.085,
+            "enterprise_value": 4318520065262.085,
+            "net_debt": 35981000000.0,
+            "net_income": 112010000000.0,
+            "ebitda": 144748000000.0,
+            "revenue": 416161000000.0,
+            "book_equity": 73733000000.0,
+            "pe": 38.2335422307123,
+            "ev_ebitda": 29.8347477358035,
+            "ev_sales": 10.377041734477967,
+            "pb": 58.08171463607998,
+            "notes": []
+        },
+        "multiple_stats": {
+            "pe": {
+                "multiple": "pe",
+                "n": 4,
+                "median": 30.93436115618125,
+                "mean": 27.793996277481845,
+                "minimum": 8.928258483395734,
+                "maximum": 40.379004314169144,
+                "peers_used": [
+                    "MSFT",
+                    "GOOGL",
+                    "HPQ",
+                    "DELL"
+                ]
+            },
+            "ev_ebitda": {
+                "multiple": "ev_ebitda",
+                "n": 4,
+                "median": 21.24891000545754,
+                "mean": 19.474501657196846,
+                "minimum": 6.9818009057476305,
+                "maximum": 28.41838571212467,
+                "peers_used": [
+                    "MSFT",
+                    "GOOGL",
+                    "HPQ",
+                    "DELL"
+                ]
+            },
+            "ev_sales": {
+                "multiple": "ev_sales",
+                "n": 4,
+                "median": 6.291015034844867,
+                "mean": 5.92316674401243,
+                "minimum": 0.5164222028123304,
+                "maximum": 10.594214703547653,
+                "peers_used": [
+                    "MSFT",
+                    "GOOGL",
+                    "HPQ",
+                    "DELL"
+                ]
+            },
+            "pb": {
+                "multiple": "pb",
+                "n": 2,
+                "median": 9.529701079118794,
+                "mean": 9.529701079118794,
+                "minimum": 8.593721028553357,
+                "maximum": 10.465681129684231,
+                "peers_used": [
+                    "MSFT",
+                    "GOOGL"
+                ]
+            }
+        },
+        "implied_values": [
+            {
+                "multiple": "pe",
+                "applied_multiple": 30.93436115618125,
+                "basis": "net_income",
+                "implied_equity_value": 3464957793103.862,
+                "implied_value_per_share": 235.914332920361,
+                "note": null
+            },
+            {
+                "multiple": "ev_ebitda",
+                "applied_multiple": 21.24891000545754,
+                "basis": "ebitda",
+                "implied_equity_value": 3039756225469.968,
+                "implied_value_per_share": 206.96415511886332,
+                "note": null
+            },
+            {
+                "multiple": "ev_sales",
+                "applied_multiple": 6.291015034844867,
+                "basis": "revenue",
+                "implied_equity_value": 2582094107916.0747,
+                "implied_value_per_share": 175.8038756544115,
+                "note": null
+            },
+            {
+                "multiple": "pb",
+                "applied_multiple": 9.529701079118794,
+                "basis": "book_equity",
+                "implied_equity_value": 702653449666.666,
+                "implied_value_per_share": 47.84070391339775,
+                "note": null
+            }
+        ],
+        "comps_value_low": 47.84070391339775,
+        "comps_value_base": 191.38401538663743,
+        "comps_value_high": 235.914332920361,
+        "notes": []
+    },
+    "sensitivity": {
+        "metric": "value_per_share",
+        "wacc_axis": [
+            0.0734176841,
+            0.0834176841,
+            0.0934176841,
+            0.1034176841,
+            0.1134176841
+        ],
+        "growth_axis": [
+            0.015,
+            0.02,
+            0.025,
+            0.03,
+            0.035
+        ],
+        "matrix": [
+            [
+                115.37831540528127,
+                124.2480494909474,
+                134.9497039277288,
+                148.11617302669558,
+                164.70983181900644
+            ],
+            [
+                98.06562245438622,
+                104.21247147943059,
+                111.41154452186696,
+                119.95831227696806,
+                130.27029617447056
+            ],
+            [
+                85.17115471609665,
+                89.63650885001982,
+                94.75452379710299,
+                100.67957151741278,
+                107.61887507678789
+            ],
+            [
+                75.19570475306168,
+                78.55662301751916,
+                82.3461331618607,
+                86.65180098548564,
+                91.58678970476258
+            ],
+            [
+                67.24939500643363,
+                69.85003524232178,
+                72.74480671025471,
+                75.98659949616896,
+                79.6417930121762
+            ]
+        ],
+        "base_wacc": 0.09341768406498907,
+        "base_terminal_growth": 0.025,
+        "base_value": 94.75452384689623,
+        "notes": []
+    },
+    "football_field": {
+        "current_price": 291.5799865722656,
+        "bars": [
+            {
+                "label": "DCF (FCFF)",
+                "method": "dcf",
+                "low": 67.24939500643363,
+                "base": 94.75452384689623,
+                "high": 164.70983181900644,
+                "note": null
+            },
+            {
+                "label": "P/E",
+                "method": "comps:pe",
+                "low": 68.08946639035345,
+                "base": 235.914332920361,
+                "high": 307.94189731835235,
+                "note": null
+            },
+            {
+                "label": "EV/EBITDA",
+                "method": "comps:ev_ebitda",
+                "low": 66.35780582326444,
+                "base": 206.96415511886332,
+                "high": 277.6213428106885,
+                "note": null
+            },
+            {
+                "label": "EV/Sales",
+                "method": "comps:ev_sales",
+                "low": 12.18284491399148,
+                "base": 175.8038756544115,
+                "high": 297.73350528462,
+                "note": null
+            },
+            {
+                "label": "P/B",
+                "method": "comps:pb",
+                "low": 43.14192647051823,
+                "base": 47.84070391339775,
+                "high": 52.53948135627729,
+                "note": null
+            },
+            {
+                "label": "52-week range",
+                "method": "trading_range",
+                "low": 195.07000732421875,
+                "base": 291.5799865722656,
+                "high": 317.3999938964844,
+                "note": null
+            }
+        ],
+        "overall_low": 12.18284491399148,
+        "overall_high": 317.3999938964844,
+        "notes": []
+    },
+    "confidence": {
+        "score": 92,
+        "threshold": 60,
+        "directional_only": false,
+        "components": [
+            {
+                "name": "fundamentals",
+                "weight": 35,
+                "raw_score": 0.9545454545454546,
+                "weighted_points": 33.409090909090914,
+                "note": "95% of canonical fields populated."
+            },
+            {
+                "name": "history_depth",
+                "weight": 10,
+                "raw_score": 1.0,
+                "weighted_points": 10.0,
+                "note": "5 fiscal year(s) available."
+            },
+            {
+                "name": "market_data",
+                "weight": 15,
+                "raw_score": 1.0,
+                "weighted_points": 15.0,
+                "note": null
+            },
+            {
+                "name": "beta_reliability",
+                "weight": 10,
+                "raw_score": 1.0,
+                "weighted_points": 10.0,
+                "note": null
+            },
+            {
+                "name": "assumptions_quality",
+                "weight": 10,
+                "raw_score": 0.4,
+                "weighted_points": 4.0,
+                "note": "Cost-of-capital inputs use PLACEHOLDER Damodaran data."
+            },
+            {
+                "name": "comps_availability",
+                "weight": 10,
+                "raw_score": 1.0,
+                "weighted_points": 10.0,
+                "note": "4 usable peer(s)."
+            },
+            {
+                "name": "dcf_health",
+                "weight": 10,
+                "raw_score": 1.0,
+                "weighted_points": 10.0,
+                "note": null
+            }
+        ],
+        "notes": []
+    },
+    "price_target": {
+        "suppressed": false,
+        "value_per_share": 143.06926961676683,
+        "low": 47.84070391339775,
+        "high": 235.914332920361,
+        "method": "blended (DCF + comps median)",
+        "market_price": 291.5799865722656,
+        "direction": "overvalued",
+        "upside_pct": -0.5093309684980443,
+        "note": null
+    },
+    "overrides": {
+        "risk_free_rate": null,
+        "equity_risk_premium": null,
+        "marginal_tax_rate": null,
+        "beta": null,
+        "wacc": null,
+        "initial_growth": null,
+        "terminal_growth": null,
+        "projection_years": null,
+        "operating_margin": null
+    },
+    "warnings": [],
+    "errors": []
+}
